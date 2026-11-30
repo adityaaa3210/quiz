@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aditya Dev Shrivastava | Quizzy</title>
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+<div class="brand">
+<span class="logo">✦</span> Quizzy
+</div>
+<span class="pill">Aditya Dev Shrivastava · Learn · Play · Improve</span>
+</header>
+
+<main>
+
+<section id="home">
+
+<div class="hero">
+
+<div class="intro">
+<div class="eyebrow">Your knowledge, your pace</div>
+
+<h1>Small quiz.<br>Big brain energy.</h1>
+
+<p>
+Challenge yourself with quick, fun quizzes.
+Pick a topic, test what you know, and see your score instantly.
+</p>
+
+<button class="btn white" onclick="start('general')">
+Start a quick quiz →
+</button>
+</div>
+
+<div class="stats">
+
+<div class="stat">
+<span class="ico">🧠</span>
+<div>
+<strong>3 Topics</strong>
+<small>Choose what you love</small>
+</div>
+</div>
+
+<div class="stat">
+<span class="ico">⚡</span>
+<div>
+<strong>5 Questions</strong>
+<small>Short and focused</small>
+</div>
+</div>
+
+<div class="stat">
+<span class="ico">🏆</span>
+<div>
+<strong>Instant results</strong>
+<small>See your performance</small>
+</div>
+</div>
+
+</div>
+</div>
+
+<div class="section">
+<h2>Choose your challenge</h2>
+<p>Select a category to begin your quiz.</p>
+</div>
+
+<div class="categories">
+
+<article class="category" onclick="start('general')">
+<div class="emoji">🌍</div>
+<h3>General Knowledge</h3>
+<p>Science, geography and everyday facts.</p>
+<div class="meta">
+<span>5 questions</span>
+<b>Start quiz ↗</b>
+</div>
+</article>
+
+<article class="category" onclick="start('tech')">
+<div class="emoji">💻</div>
+<h3>Technology</h3>
+<p>Basics of computers and the web.</p>
+<div class="meta">
+<span>5 questions</span>
+<b>Start quiz ↗</b>
+</div>
+</article>
+
+<article class="category" onclick="start('science')">
+<div class="emoji">🔬</div>
+<h3>Science</h3>
+<p>Discover how the world works.</p>
+<div class="meta">
+<span>5 questions</span>
+<b>Start quiz ↗</b>
+</div>
+</article>
+
+</div>
+</section>
+
+<section class="quiz" id="quiz">
+
+<div class="topline">
+<button class="back" onclick="home()">← Back to topics</button>
+<span class="pill" id="catname">Quiz</span>
+</div>
+
+<div class="quiz-card">
+
+<div class="quiz-title">Quiz in progress</div>
+
+<div class="progressrow">
+<span id="qcount">Question 1 of 5</span>
+<span id="pct">20%</span>
+</div>
+
+<div class="track">
+<div class="fill" id="fill"></div>
+</div>
+
+<h2 class="question" id="question"></h2>
+
+<div class="answers" id="answers"></div>
+
+<div class="feedback" id="feedback"></div>
+
+<div class="actions">
+<span class="hint">Choose one answer</span>
+<button class="btn primary" id="next" onclick="next()" disabled>
+Next question →
+</button>
+</div>
+
+</div>
+</section>
+
+<section class="result-area" id="resultarea">
+
+<div class="topline">
+<button class="back" onclick="home()">← Home</button>
+<span class="pill">Quiz completed</span>
+</div>
+
+<div class="result">
+
+<div style="font-size:52px" id="trophy">🏆</div>
+
+<h2 id="resulttitle">Great job!</h2>
+
+<p id="resulttext"></p>
+
+<div class="score" id="score">4/5</div>
+
+<p id="scorepct"></p>
+
+<div class="resultbuttons">
+
+<button class="btn primary" onclick="start(current)">
+Try again
+</button>
+
+<button class="btn light" onclick="home()">
+Choose topic
+</button>
+
+</div>
+</div>
+</section>
+
+</main>
+
+<footer>
+Quizzy · Created for Aditya Dev Shrivastava · Mini website project built with HTML, CSS & JavaScript
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
