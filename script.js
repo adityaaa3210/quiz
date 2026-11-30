@@ -1,432 +1,206 @@
-:root {
---p: #625ee8;
---ink: #1c2340;
---muted: #7a8195;
---line: #e8eaf3;
---bg: #f5f7fc;
-}
+const data = {
 
-* {
-box-sizing: border-box;
-}
+general: {
+name: 'General Knowledge',
+q: [
+['Which is the largest planet in our solar system?', ['Earth','Jupiter','Mars','Venus'], 1, 'Jupiter is the largest planet.'],
+['What is the capital of Japan?', ['Seoul','Beijing','Tokyo','Bangkok'], 2, 'Tokyo is the capital of Japan.'],
+['How many continents are there?', ['5','6','7','8'], 2, 'There are seven continents.'],
+['Which ocean is the largest?', ['Atlantic','Indian','Arctic','Pacific'], 3, 'The Pacific Ocean is the largest.'],
+['What is the currency of the UK?', ['Euro','Pound sterling','Dollar','Yen'], 1, 'The UK uses pound sterling.']
+]
+},
 
-body {
-margin: 0;
-background: radial-gradient(circle at 10% 0, #e8eaff, transparent 35%), var(--bg);
-font-family: Inter, Segoe UI, Arial, sans-serif;
-color: var(--ink);
-}
+tech: {
+name: 'Technology',
+q: [
+['What does HTML stand for?', ['HyperText Markup Language','High Transfer Machine Link','Home Tool Markup Language','Hyperlink Text Mode Language'], 0, 'HTML means HyperText Markup Language.'],
+['Which is a programming language?', ['HTTP','CSS','Python','JPEG'], 2, 'Python is a programming language.'],
+['What does CPU stand for?', ['Central Processing Unit','Computer Power Utility','Core Program Unit','Central Print Unit'], 0, 'CPU means Central Processing Unit.'],
+['Which technology styles a webpage?', ['HTML','CSS','SQL','DNS'], 1, 'CSS styles web pages.'],
+['What does URL identify?', ['A web address','A battery','A file format only','A keyboard shortcut'], 0, 'URL means Uniform Resource Locator.']
+]
+},
 
-header, main {
-max-width: 1080px;
-margin: auto;
-padding: 24px;
+science: {
+name: 'Science',
+q: [
+['Which gas do plants absorb during photosynthesis?', ['Oxygen','Carbon dioxide','Nitrogen','Hydrogen'], 1, 'Plants absorb carbon dioxide.'],
+['What is the chemical formula of water?', ['CO₂','O₂','H₂O','NaCl'], 2, 'Water is H₂O.'],
+['Which force keeps us on the ground?', ['Magnetism','Friction','Gravity','Electricity'], 2, 'Gravity attracts objects toward Earth.'],
+['What is the center of an atom called?', ['Nucleus','Electron','Orbit','Cell'], 0, 'The nucleus is at the center of an atom.'],
+['Which organ pumps blood?', ['Lungs','Brain','Liver','Heart'], 3, 'The heart pumps blood around the body.']
+]
 }
 
-header {
-display: flex;
-justify-content: space-between;
-align-items: center;
-}
+};
 
-.brand {
-font-size: 23px;
-font-weight: 800;
-display: flex;
-align-items: center;
-gap: 10px;
-}
+let current = 'general';
+let n = 0;
+let points = 0;
+let done = false;
 
-.logo {
-background: linear-gradient(135deg, #625ee8, #9c78f4);
-color: white;
-border-radius: 13px;
-width: 42px;
-height: 42px;
-display: grid;
-place-items: center;
-}
 
-.pill {
-background: white;
-border: 1px solid var(--line);
-border-radius: 30px;
-padding: 9px 14px;
-color: var(--muted);
-font-size: 13px;
-}
+function start(c) {
 
-.hero {
-display: grid;
-grid-template-columns: 1.25fr .75fr;
-gap: 20px;
-}
+current = c;
+n = 0;
+points = 0;
 
-.intro {
-background: linear-gradient(135deg, #625ee8, #8178f2);
-color: white;
-border-radius: 26px;
-padding: 36px;
-box-shadow: 0 18px 45px #3e42a51c;
-}
+document.getElementById('home').style.display = 'none';
+document.getElementById('resultarea').style.display = 'none';
+document.getElementById('quiz').style.display = 'block';
 
-.eyebrow {
-font-size: 12px;
-letter-spacing: 1.5px;
-text-transform: uppercase;
-font-weight: 700;
-opacity: .8;
-}
+document.getElementById('catname').textContent = data[c].name;
 
-.intro h1 {
-font-size: clamp(32px, 4vw, 48px);
-line-height: 1.08;
-letter-spacing: -1px;
-margin: 15px 0;
-}
+draw();
+scrollTo(0, 0);
 
-.intro p {
-color: #e9e9ff;
-line-height: 1.7;
-max-width: 460px;
 }
 
-.stats, .category, .quiz-card, .result {
-background: white;
-border: 1px solid var(--line);
-border-radius: 24px;
-box-shadow: 0 12px 35px #25305a08;
-}
 
-.stats {
-padding: 26px;
-display: flex;
-flex-direction: column;
-justify-content: center;
-gap: 20px;
-}
+function draw() {
 
-.stat {
-display: flex;
-align-items: center;
-gap: 13px;
-}
+done = false;
 
-.ico {
-width: 44px;
-height: 44px;
-border-radius: 14px;
-background: #f0f0ff;
-display: grid;
-place-items: center;
-font-size: 21px;
-}
+let q = data[current].q[n];
 
-.stat strong {
-display: block;
-font-size: 20px;
-}
+document.getElementById('qcount').textContent =
+`Question ${n + 1} of 5`;
 
-.stat small {
-color: var(--muted);
-}
+document.getElementById('pct').textContent =
+Math.round((n + 1) / 5 * 100) + '%';
 
-button {
-font: inherit;
-cursor: pointer;
-border: 0;
-}
+document.getElementById('fill').style.width =
+n / 5 * 100 + '%';
 
-.btn {
-padding: 13px 19px;
-border-radius: 12px;
-font-weight: 750;
-transition: .2s;
-}
+document.getElementById('question').textContent = q[0];
 
-.btn:hover {
-transform: translateY(-2px);
-}
+document.getElementById('answers').innerHTML = '';
 
-.primary {
-background: var(--p);
-color: white;
-}
+document.getElementById('feedback').className = 'feedback';
 
-.white {
-background: white;
-color: var(--p);
-}
+document.getElementById('feedback').textContent = '';
 
-.light {
-background: #f0f0ff;
-color: var(--p);
-}
+let nextbtn = document.getElementById('next');
 
-.section {
-margin: 30px 0 16px;
-}
+nextbtn.disabled = true;
 
-.section h2 {
-margin: 0;
-font-size: 25px;
-}
+nextbtn.textContent =
+n === 4 ? 'See results →' : 'Next question →';
 
-.section p {
-margin: 7px 0;
-color: var(--muted);
-font-size: 14px;
-}
 
-.categories {
-display: grid;
-grid-template-columns: repeat(3, 1fr);
-gap: 16px;
-}
+q[1].forEach((a, i) => {
 
-.category {
-padding: 22px;
-cursor: pointer;
-transition: .2s;
-}
+let b = document.createElement('button');
 
-.category:hover {
-transform: translateY(-3px);
-border-color: #b7b6fa;
-box-shadow: 0 15px 35px #25305a12;
-}
+b.className = 'answer';
 
-.emoji {
-font-size: 28px;
-margin-bottom: 14px;
-}
+b.innerHTML =
+`<span class="letter">${'ABCD'[i]}</span><span>${a}</span>`;
 
-.category h3 {
-margin: 0 0 8px;
-}
+b.onclick = () => choose(i);
 
-.category p {
-font-size: 13px;
-color: var(--muted);
-line-height: 1.5;
-}
+document.getElementById('answers').appendChild(b);
 
-.meta {
-display: flex;
-justify-content: space-between;
-margin-top: 17px;
-font-size: 12px;
-color: var(--muted);
-}
+});
 
-.meta b {
-color: var(--p);
 }
 
-.quiz, .result-area {
-display: none;
-max-width: 760px;
-margin: 25px auto;
-}
 
-.topline {
-display: flex;
-justify-content: space-between;
-align-items: center;
-margin-bottom: 16px;
-}
+function choose(i) {
 
-.back {
-background: none;
-color: var(--muted);
-font-weight: 700;
-}
+if (done) return;
 
-.quiz-card {
-padding: 30px;
-}
+done = true;
 
-.quiz-title {
-font-weight: 800;
-font-size: 19px;
-}
+let q = data[current].q[n];
 
-.progressrow {
-display: flex;
-justify-content: space-between;
-color: var(--muted);
-font-size: 13px;
-margin: 20px 0 9px;
-}
+let bs = [...document.querySelectorAll('.answer')];
 
-.track {
-height: 8px;
-border-radius: 10px;
-background: #eceef7;
-overflow: hidden;
-}
+bs.forEach((b, j) => {
 
-.fill {
-height: 100%;
-width: 0;
-background: linear-gradient(90deg, #625ee8, #a17bf7);
-transition: .3s;
-}
+b.disabled = true;
 
-.question {
-font-size: 25px;
-line-height: 1.35;
-margin: 27px 0 20px;
+if (j === q[2]) {
+b.classList.add('correct');
 }
 
-.answers {
-display: grid;
-gap: 11px;
+if (j === i && i !== q[2]) {
+b.classList.add('wrong');
 }
 
-.answer {
-display: flex;
-align-items: center;
-text-align: left;
-gap: 13px;
-background: white;
-border: 1.5px solid var(--line);
-border-radius: 14px;
-padding: 14px 16px;
-font-weight: 600;
-color: var(--ink);
-}
+});
 
-.answer:hover:not(:disabled) {
-border-color: #b7b6fa;
-background: #fafaff;
-}
+let good = i === q[2];
 
-.letter {
-width: 30px;
-height: 30px;
-border-radius: 9px;
-background: #f1f2f8;
-display: grid;
-place-items: center;
-color: #697187;
-font-size: 13px;
-}
+if (good) points++;
 
-.answer.correct {
-border-color: #159b72;
-background: #effaf6;
-}
+let f = document.getElementById('feedback');
 
-.answer.wrong {
-border-color: #dc5265;
-background: #fff2f4;
-}
+f.className = 'feedback ' + (good ? 'good' : 'bad');
 
-.feedback {
-display: none;
-margin-top: 14px;
-padding: 13px;
-border-radius: 12px;
-font-size: 14px;
-}
+f.textContent =
+(good ? 'Correct! ' : 'Not quite. ') + q[3];
 
-.feedback.good {
-display: block;
-background: #effaf6;
-color: #087653;
-}
+document.getElementById('next').disabled = false;
 
-.feedback.bad {
-display: block;
-background: #fff2f4;
-color: #a62e42;
 }
 
-.actions {
-display: flex;
-justify-content: space-between;
-align-items: center;
-margin-top: 24px;
-}
 
-.hint {
-color: var(--muted);
-font-size: 12px;
-}
+function next() {
 
-.result {
-text-align: center;
-padding: 42px 28px;
-}
+if (!done) return;
 
-.result h2 {
-font-size: 32px;
-margin: 10px;
-}
+if (n < 4) {
 
-.result p {
-color: var(--muted);
-line-height: 1.6;
-}
+n++;
+draw();
 
-.score {
-width: 128px;
-height: 128px;
-border-radius: 50%;
-border: 10px solid #dadaff;
-background: #f1f1ff;
-color: var(--p);
-font-size: 30px;
-font-weight: 800;
-display: grid;
-place-items: center;
-margin: 22px auto;
-}
+} else {
+
+result();
 
-.resultbuttons {
-display: flex;
-justify-content: center;
-gap: 12px;
-margin-top: 22px;
 }
 
-footer {
-text-align: center;
-color: #9299aa;
-font-size: 12px;
-padding: 30px;
 }
 
-@media(max-width: 700px) {
 
-header, main {
-padding: 18px;
-}
+function result() {
 
-.hero {
-grid-template-columns: 1fr;
-}
+document.getElementById('quiz').style.display = 'none';
 
-.stats {
-display: grid;
-grid-template-columns: 1fr 1fr;
-}
+document.getElementById('resultarea').style.display = 'block';
 
-.categories {
-grid-template-columns: 1fr;
-}
+let p = Math.round(points / 5 * 100);
 
-.intro {
-padding: 28px;
-}
+document.getElementById('score').textContent = points + '/5';
 
-.quiz-card {
-padding: 21px;
-}
+document.getElementById('scorepct').textContent = p + '% correct';
+
+document.getElementById('trophy').textContent =
+p === 100 ? '🏆' : p >= 60 ? '🎉' : '💪';
 
-.question {
-font-size: 22px;
+document.getElementById('resulttitle').textContent =
+p === 100 ? 'Perfect score!' :
+p >= 60 ? 'Great work!' : 'Keep practising!';
+
+document.getElementById('resulttext').textContent =
+`You completed ${data[current].name}. You got ${points} out of 5 questions correct.`;
+
+scrollTo(0, 0);
+
 }
+
+
+function home() {
+
+document.getElementById('home').style.display = 'block';
+
+document.getElementById('quiz').style.display = 'none';
+
+document.getElementById('resultarea').style.display = 'none';
+
+scrollTo(0, 0);
 
 }
